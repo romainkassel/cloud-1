@@ -1,0 +1,5 @@
+# Ignore all Vagrant folders recursively (local and temporary files)
+.vagrant/
+
+# Vault pass
+conf/.vault_pass
