@@ -1,0 +1,21 @@
+---
+
+- name: Copy wordpress files
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/inception/srcs/requirements/wordpress/
+
+- name: Create folder for wordpress volume
+  file:
+    path: "/home/{{ env_vars.LOGIN }}/data/wordpress"
+    state: directory
+
+- name: Run wordpress service
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    services:
+      - wordpress
+    state: present
+    pull: never
+    build: always
+  tags: [wordpress]

@@ -1,0 +1,16 @@
+---
+
+- name: Copy grafana files
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/inception/srcs/requirements/grafana/
+
+- name: Run grafana service
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    services:
+      - grafana
+    state: present
+    pull: never
+    build: always
+  tags: [grafana]

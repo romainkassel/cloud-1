@@ -1,0 +1,16 @@
+---
+
+- name: Copy ftp files
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/inception/srcs/requirements/ftp/
+
+- name: Run ftp service
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    services:
+      - ftp
+    state: present
+    pull: never
+    build: always
+  tags: [ftp]

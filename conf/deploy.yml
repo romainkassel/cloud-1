@@ -1,0 +1,15 @@
+---
+
+- name: Deploying Inception in the sky
+  hosts: all
+  roles:
+    - { role: common, tags: ['always'] }
+    - { role: docker, tags: ['always'] }
+    - { role: mariadb, tags: ['mariadb'] }
+    - { role: adminer, tags: ['adminer'] }
+    - { role: wordpress, tags: ['wordpress'] }
+    - { role: redis, tags: ['redis'] }
+    - { role: ftp, tags: ['ftp'] }
+    - { role: grafana, tags: ['grafana'] }
+    - { role: nginx, tags: ['nginx'] }
+    - { role: deploy, tags: ['deploy'] }

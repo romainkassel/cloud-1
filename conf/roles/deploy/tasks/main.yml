@@ -1,0 +1,6 @@
+- name: Starting services through Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    state: present
+    wait: yes
+    pull: never

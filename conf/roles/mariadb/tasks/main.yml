@@ -1,0 +1,21 @@
+---
+
+- name: Copy mariadb files
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/inception/srcs/requirements/mariadb/
+
+- name: Create folder for mariadb volume
+  file:
+    path: "/home/{{ env_vars.LOGIN }}/data/mariadb"
+    state: directory
+
+- name: Run mariadb service
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    services:
+      - mariadb
+    state: present
+    pull: never
+    build: always
+  tags: [mariadb]

@@ -1,0 +1,16 @@
+---
+
+- name: Copy nginx files
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/inception/srcs/requirements/nginx/
+
+- name: Run nginx service
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    services:
+      - nginx
+    state: present
+    pull: never
+    build: always
+  tags: [nginx]

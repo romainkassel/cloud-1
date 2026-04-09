@@ -1,0 +1,21 @@
+---
+
+- name: Copy adminer files
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/inception/srcs/requirements/adminer/
+
+- name: Create folder for adminer volume
+  file:
+    path: "/home/{{ env_vars.LOGIN }}/data/adminer"
+    state: directory
+
+- name: Run adminer service
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    services:
+      - adminer
+    state: present
+    pull: never
+    build: always
+  tags: [adminer]

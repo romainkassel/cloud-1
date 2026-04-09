@@ -1,0 +1,27 @@
+---
+
+- name: Copy server cleaning script
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/
+
+- name: Create inception folder
+  file:
+    path: /opt/inception/srcs/requirements
+    state: directory
+
+- name: Create .env file
+  template:
+    src: templates/env.j2
+    dest: /opt/inception/srcs/.env
+
+- name: Create secrets folder
+  file:
+    path: /opt/inception/secrets
+    state: directory
+
+- name: Generate secret txt files
+  copy:
+    content: "{{ item.value }}"
+    dest: "/opt/inception/secrets/{{ item.key }}"
+  with_dict: "{{ secrets_files }}"

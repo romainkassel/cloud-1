@@ -1,0 +1,16 @@
+---
+
+- name: Copy redis files
+  ansible.builtin.copy:
+    src: files/
+    dest: /opt/inception/srcs/requirements/redis/
+
+- name: Run redis service
+  community.docker.docker_compose_v2:
+    project_src: /opt/inception/srcs/
+    services:
+      - redis
+    state: present
+    pull: never
+    build: always
+  tags: [redis]
